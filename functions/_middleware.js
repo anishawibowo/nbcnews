@@ -41,6 +41,14 @@ const META_VERIFICATION = `
 export const onRequest = async (context) => {
   const url = new URL(context.request.url);
 
+  // Proxy untuk gambar NBC
+if (url.pathname.startsWith("/image/")) {
+  const mediaPath = url.pathname.replace("/image/", "");
+  const mediaUrl = `https://media-cldnry.s-nbcnews.com/image/upload/${mediaPath}`;
+  return fetch(mediaUrl);
+}
+
+
   // ===== IndexNow Handler =====
   if (url.pathname === "/49cf68388e7848899fc3bd60c8d3d10c.txt") {
     return new Response("49cf68388e7848899fc3bd60c8d3d10c", {
@@ -69,6 +77,10 @@ export const onRequest = async (context) => {
     // Ganti semua URL sumber dengan domain Pages.dev
     body = body.replace(new RegExp(SOURCE_URL, "g"), `https://${pagesHost}`);
     body = body.replace(new RegExp(SOURCE_URL.replace("https://", ""), "g"), pagesHost);
+
+    // Replace gambar NBC agar diarahkan ke /image/
+   body = body.replace(/https:\/\/media-cldnry\.s-nbcnews\.com\/image\/upload\//g, `https://${pagesHost}/image/`);
+
 
     // Replace teks sederhana
     body = body.replace(/dramaboss/gi, "dramacina");
@@ -111,6 +123,10 @@ if (
     const pagesHost = url.host;
     xml = xml.split(SOURCE_URL).join(`https://${pagesHost}`);
     xml = xml.split(SOURCE_URL.replace("https://", "")).join(pagesHost);
+
+   // Replace gambar NBC ke /image/
+    xml = xml.replace(/https:\/\/media-cldnry\.s-nbcnews\.com\/image\/upload\//g, `https://${pagesHost}/image/`);
+
 
     return new Response(xml, {
       status: response.status,
