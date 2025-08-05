@@ -31,8 +31,8 @@ _Hasync.push(['Histats.track_hits', '']);
 
 // Meta Verification (akan diinject sebelum </head>)
 const META_VERIFICATION = `
-<meta name="google-site-verification" content="KODE_GOOGLE" />
-<meta name="msvalidate.01" content="KODE_BING" />
+<meta name="google-site-verification" content="IRFqdENr0jcnSiR3QfC1I2pakXjqqCuIYe3E79i-69E" />
+<meta name="msvalidate.01" content="A024CFC4F7E5E3D8A8D59A01D957D7D4" />
 `;
 
 // =====================
